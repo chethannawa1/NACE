@@ -57,3 +57,33 @@ graph TD
     E --> E2[WhatsApp]
     E --> E3[Phone]
     E --> E4[Email]
+```
+
+---
+
+## Tech Stack
+
+Built with [Astro](https://astro.build) — static-site generation for fast, SEO-friendly pages with minimal client-side JavaScript.
+
+```
+src/
+  layouts/Layout.astro   Shared header, nav, footer, and SEO meta tags
+  pages/                 index.astro, about.astro, fleet.astro, contact.astro
+  styles/global.css      Shared stylesheet (design tokens, layout, components)
+public/
+  images/                Site images
+  robots.txt
+```
+
+## Getting Started
+
+Requires [Node.js](https://nodejs.org) 22.12+.
+
+```bash
+npm install        # install dependencies
+npm run dev        # start the dev server at http://localhost:4321
+npm run build      # build the static site to dist/
+npm run preview    # preview the production build locally
+```
+
+Before deploying, set the real production domain in `astro.config.mjs` (`site: '...'`) — it feeds canonical URLs, Open Graph tags, and `sitemap.xml`.
