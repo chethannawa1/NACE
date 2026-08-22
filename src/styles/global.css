@@ -860,6 +860,14 @@ button {
     z-index: 90;
   }
 
+  /* backdrop-filter creates a new containing block for fixed-position
+     descendants — with it active, the full-screen .nav-links overlay above
+     (a descendant of .site-header) would position itself relative to the
+     header bar instead of the viewport. Disable it while the menu is open. */
+  body.nav-open .site-header.is-scrolled {
+    backdrop-filter: none;
+  }
+
   body.nav-open .nav-links a {
     font-size: 1.1rem;
   }
