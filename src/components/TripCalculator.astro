@@ -1,0 +1,108 @@
+---
+import { getTrips } from "../lib/trips";
+
+const trips = getTrips();
+const sortedTrips = [...trips].sort((a, b) => a.destination.localeCompare(b.destination));
+---
+
+<div class="trip-calculator" data-reveal>
+  <form id="tripForm" class="trip-form">
+    <label>
+      Destination
+      <select id="destinationSelect" required>
+        <option value="">Select a destination</option>
+        {sortedTrips.map((t) => (
+          <option value={t.slug}>{t.destination}</option>
+        ))}
+      </select>
+    </label>
+    <button type="submit" class="btn btn-primary">Get Price</button>
+  </form>
+
+  <div id="tripResult" class="trip-result" hidden></div>
+
+  <noscript>
+    <p class="trip-result-note">Enable JavaScript to use the interactive calculator — all predefined routes and prices are listed below.</p>
+  </noscript>
+</div>
+
+<table class="trip-table">
+  <caption>All Predefined Coach Tour Packages (from Colombo)</caption>
+  <thead>
+    <tr>
+      <th>Destination</th>
+      <th>Days</th>
+      <th>Distance</th>
+      <th>Total Price</th>
+    </tr>
+  </thead>
+  <tbody>
+    {sortedTrips.map((t) => (
+      <tr>
+        <td>{t.destination}</td>
+        <td>{t.days}</td>
+        <td>{t.distance_km} km</td>
+        <td>LKR {t.total_lkr.toLocaleString()}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<script type="application/json" id="trip-data" set:html={JSON.stringify(trips)}></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var tripsDataEl = document.getElementById("trip-data");
+  if (!tripsDataEl) return;
+  var trips = JSON.parse(tripsDataEl.textContent || "[]");
+
+  var form = document.getElementById("tripForm");
+  var destinationSelect = document.getElementById("destinationSelect");
+  var resultPanel = document.getElementById("tripResult");
+  if (!form || !destinationSelect || !resultPanel) return;
+
+  function findTrip(slug) {
+    for (var i = 0; i < trips.length; i++) {
+      if (trips[i].slug === slug) return trips[i];
+    }
+    return null;
+  }
+
+  function renderResult(trip) {
+    if (!trip) {
+      resultPanel.hidden = true;
+      resultPanel.innerHTML = "";
+      return;
+    }
+    resultPanel.innerHTML =
+      '<p class="trip-result-route">Colombo &rarr; ' + trip.destination + "</p>" +
+      '<p class="trip-result-price">LKR ' + trip.total_lkr.toLocaleString() + "</p>" +
+      '<p class="trip-result-meta">' + trip.days + " day(s) &middot; ~" + trip.distance_km + " km included</p>" +
+      '<p class="trip-result-note">Extra distance beyond ' + trip.distance_km + " km billed at LKR " + trip.extra_km_rate_lkr + "/km.</p>";
+    resultPanel.hidden = false;
+  }
+
+  function selectDestination(slug) {
+    destinationSelect.value = slug || "";
+    var trip = slug ? findTrip(slug) : null;
+    renderResult(trip);
+    document.dispatchEvent(
+      new CustomEvent("sl:selection-changed", { detail: { slug: slug || null, trip: trip } })
+    );
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    selectDestination(destinationSelect.value);
+  });
+
+  destinationSelect.addEventListener("change", function () {
+    selectDestination(destinationSelect.value);
+  });
+
+  document.addEventListener("sl:marker-click", function (e) {
+    var detail = e.detail || {};
+    if (detail.slug) selectDestination(detail.slug);
+  });
+});
+</script>

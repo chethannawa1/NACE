@@ -1,0 +1,21 @@
+[
+  { "slug": "colombo", "name": "Colombo", "lat": 6.9271, "lng": 79.8612 },
+  { "slug": "nuwara-eliya", "name": "Nuwara Eliya", "lat": 6.9497, "lng": 80.7891 },
+  { "slug": "kataragama", "name": "Kataragama", "lat": 6.4166, "lng": 81.3245 },
+  { "slug": "trincomalee", "name": "Trincomalee", "lat": 8.5874, "lng": 81.2152 },
+  { "slug": "anuradhapura", "name": "Anuradhapura", "lat": 8.3114, "lng": 80.4037 },
+  { "slug": "matara", "name": "Matara", "lat": 5.9485, "lng": 80.5353 },
+  { "slug": "galle", "name": "Galle", "lat": 6.0535, "lng": 80.2210 },
+  { "slug": "kandy", "name": "Kandy", "lat": 7.2906, "lng": 80.6337 },
+  { "slug": "pasikuda", "name": "Pasikuda", "lat": 7.9270, "lng": 81.5610 },
+  { "slug": "badulla", "name": "Badulla", "lat": 6.9934, "lng": 81.0550 },
+  { "slug": "mannar", "name": "Mannar", "lat": 8.9810, "lng": 79.9044 },
+  { "slug": "jaffna", "name": "Jaffna", "lat": 9.6615, "lng": 80.0255 },
+  { "slug": "puttalam", "name": "Puttalam", "lat": 8.0362, "lng": 79.8283 },
+  { "slug": "madu-church", "name": "Madu Church", "lat": 8.8926, "lng": 79.8408 },
+  { "slug": "thalavilla-church", "name": "Thalavilla Church", "lat": 8.1478, "lng": 79.7719 },
+  { "slug": "madiyangana", "name": "Madiyangana", "lat": 7.3333, "lng": 81.0000 },
+  { "slug": "deniya", "name": "Deniya", "lat": 6.3400, "lng": 80.5667 },
+  { "slug": "ampara", "name": "Ampara", "lat": 7.2917, "lng": 81.6742 },
+  { "slug": "ambilipitiya", "name": "Ambilipitiya", "lat": 6.3436, "lng": 80.8500 }
+]

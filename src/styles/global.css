@@ -905,3 +905,154 @@ button {
   }
 }
 
+/* ---------- 17. TRIP CALCULATOR ------------------------------------------ */
+.trip-calculator-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "form map"
+    "table table";
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.trip-calculator-layout .trip-calculator {
+  grid-area: form;
+}
+
+.trip-calculator-layout .sl-map {
+  grid-area: map;
+}
+
+.trip-calculator-layout .trip-table {
+  grid-area: table;
+  margin-top: 0;
+}
+
+.trip-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1.2rem;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  border: 1px solid var(--line);
+  background: var(--black-alt);
+}
+
+.trip-form label {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.trip-form select {
+  background: var(--black);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+}
+
+.trip-result {
+  margin-top: 1.5rem;
+  padding: clamp(1.2rem, 2.5vw, 1.8rem);
+  border: 1px solid var(--line-strong);
+}
+
+.trip-result-route {
+  font-family: var(--font-display);
+  font-size: var(--fs-eyebrow);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.trip-result-price {
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  color: var(--ink);
+  margin-top: 0.4rem;
+}
+
+.trip-result-meta {
+  color: var(--silver-dim);
+  font-size: var(--fs-small);
+  margin-top: 0.4rem;
+}
+
+.trip-result-note {
+  color: var(--ink-muted);
+  font-size: var(--fs-small);
+  margin-top: 0.6rem;
+}
+
+.sl-map {
+  border: 1px solid var(--line);
+}
+
+.sl-map #slMapEl {
+  width: 100%;
+  height: 420px;
+  background: var(--black-alt);
+}
+
+.sl-map .leaflet-tile-pane {
+  filter: saturate(0.9);
+}
+
+.sl-map .sl-map-hit-area {
+  pointer-events: all;
+}
+
+.trip-table {
+  width: 100%;
+  margin-top: clamp(3rem, 5vw, 4rem);
+  border-collapse: collapse;
+}
+
+.trip-table caption {
+  text-align: left;
+  font-family: var(--font-display);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 1rem;
+}
+
+.trip-table th,
+.trip-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--fs-small);
+  text-align: left;
+}
+
+.trip-table th {
+  color: var(--silver-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .trip-calculator-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "form"
+      "map"
+      "table";
+  }
+
+  .sl-map #slMapEl {
+    height: 340px;
+  }
+}
+

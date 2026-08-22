@@ -1,0 +1,24 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SriLankaMap from "../components/SriLankaMap.astro";
+import TripCalculator from "../components/TripCalculator.astro";
+---
+<Layout
+  title="Trip Cost Calculator — NACE Private Mobility"
+  description="Look up predefined coach tour package prices from Colombo to destinations across Sri Lanka — pick a destination or click the map."
+>
+  <section class="section">
+    <div class="wrap" data-reveal>
+      <div class="section-head">
+        <span class="eyebrow">Plan Your Trip</span>
+        <h1 class="headline">Coach Trip Cost Calculator</h1>
+        <p class="lead">Select a destination to see the predefined coach package price, all departing from Colombo. Coach pricing shown — car and van rates coming soon.</p>
+      </div>
+
+      <div class="trip-calculator-layout">
+        <TripCalculator />
+        <SriLankaMap />
+      </div>
+    </div>
+  </section>
+</Layout>

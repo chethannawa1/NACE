@@ -1,0 +1,182 @@
+[
+  {
+    "slug": "nuwara-eliya",
+    "destination": "Nuwara Eliya",
+    "distance_km": 450,
+    "days": 3,
+    "price_lkr": 90000,
+    "extra_km_rate_lkr": 180,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 4500
+  },
+  {
+    "slug": "kataragama",
+    "destination": "Katharagama",
+    "distance_km": 600,
+    "days": 3,
+    "price_lkr": 110000,
+    "extra_km_rate_lkr": 170,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 4500
+  },
+  {
+    "slug": "trincomalee",
+    "destination": "Trincomalee",
+    "distance_km": 600,
+    "days": 3,
+    "price_lkr": 115000,
+    "extra_km_rate_lkr": 160,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 4500
+  },
+  {
+    "slug": "anuradhapura",
+    "destination": "Anuradhapura",
+    "distance_km": 450,
+    "days": 3,
+    "price_lkr": 85000,
+    "extra_km_rate_lkr": 170,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 4500
+  },
+  {
+    "slug": "matara",
+    "destination": "Matara",
+    "distance_km": 350,
+    "days": 2,
+    "price_lkr": 75000,
+    "extra_km_rate_lkr": 170,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 3000
+  },
+  {
+    "slug": "galle",
+    "destination": "Galle",
+    "distance_km": 250,
+    "days": 2,
+    "price_lkr": 55000,
+    "extra_km_rate_lkr": 170,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 3000
+  },
+  {
+    "slug": "kandy",
+    "destination": "Kandy",
+    "distance_km": 250,
+    "days": 2,
+    "price_lkr": 60000,
+    "extra_km_rate_lkr": 170,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 3000
+  },
+  {
+    "slug": "pasikuda",
+    "destination": "Pasikuda",
+    "distance_km": 600,
+    "days": 3,
+    "price_lkr": 120000,
+    "extra_km_rate_lkr": 160,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 4500
+  },
+  {
+    "slug": "badulla",
+    "destination": "Badulla",
+    "distance_km": 500,
+    "days": 3,
+    "price_lkr": 100000,
+    "extra_km_rate_lkr": 180,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 4500
+  },
+  {
+    "slug": "mannar",
+    "destination": "Mannar",
+    "distance_km": 600,
+    "days": 3,
+    "price_lkr": 115000,
+    "extra_km_rate_lkr": 160,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 4500
+  },
+  {
+    "slug": "jaffna",
+    "destination": "Jaffna",
+    "distance_km": 1000,
+    "days": 3,
+    "price_lkr": 175000,
+    "extra_km_rate_lkr": 160,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 4500
+  },
+  {
+    "slug": "puttalam",
+    "destination": "Puttalam",
+    "distance_km": 200,
+    "days": 1,
+    "price_lkr": 65000,
+    "extra_km_rate_lkr": 170,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 1500
+  },
+  {
+    "slug": "madu-church",
+    "destination": "Madu Church",
+    "distance_km": 550,
+    "days": 2,
+    "price_lkr": 95000,
+    "extra_km_rate_lkr": 160,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 3000
+  },
+  {
+    "slug": "thalavilla-church",
+    "destination": "Thalavilla Church",
+    "distance_km": 200,
+    "days": 2,
+    "price_lkr": 60000,
+    "extra_km_rate_lkr": 160,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 3000
+  },
+  {
+    "slug": "madiyangana",
+    "destination": "Madiyangana",
+    "distance_km": 400,
+    "days": 2,
+    "price_lkr": 80000,
+    "extra_km_rate_lkr": 160,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 3000
+  },
+  {
+    "slug": "deniya",
+    "destination": "Deniya",
+    "distance_km": 400,
+    "days": 2,
+    "price_lkr": 75000,
+    "extra_km_rate_lkr": 180,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 3000
+  },
+  {
+    "slug": "ampara",
+    "destination": "Ampara",
+    "distance_km": 600,
+    "days": 3,
+    "price_lkr": 115000,
+    "extra_km_rate_lkr": 170,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 4500
+  },
+  {
+    "slug": "ambilipitiya",
+    "destination": "Ambilipitiya",
+    "distance_km": 350,
+    "days": 2,
+    "price_lkr": 70000,
+    "extra_km_rate_lkr": 160,
+    "driver_fee_per_day_lkr": 1500,
+    "driver_fee_total_lkr": 3000
+  }
+]

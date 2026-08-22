@@ -1,0 +1,130 @@
+---
+import { getOrigin, getTowns } from "../lib/trips";
+import routes from "../data/routes.json";
+
+const origin = getOrigin();
+const towns = getTowns().filter((t) => t.slug !== origin.slug);
+---
+
+<div class="sl-map" data-sl-map>
+  <div id="slMapEl" role="img" aria-label="Map of Sri Lanka showing Colombo and predefined tour destinations"></div>
+</div>
+
+<script type="application/json" id="sl-origin-data" set:html={JSON.stringify(origin)}></script>
+<script type="application/json" id="sl-towns-data" set:html={JSON.stringify(towns)}></script>
+<script type="application/json" id="sl-routes-data" set:html={JSON.stringify(routes)}></script>
+
+<script>
+import L from "leaflet";
+import "leaflet/dist/leaflet.css";
+
+document.addEventListener("DOMContentLoaded", function () {
+  var mapEl = document.getElementById("slMapEl");
+  var originDataEl = document.getElementById("sl-origin-data");
+  var townsDataEl = document.getElementById("sl-towns-data");
+  var routesDataEl = document.getElementById("sl-routes-data");
+  if (!mapEl || !originDataEl || !townsDataEl || !routesDataEl) return;
+
+  var origin = JSON.parse(originDataEl.textContent || "null");
+  var towns = JSON.parse(townsDataEl.textContent || "[]");
+  var routes = JSON.parse(routesDataEl.textContent || "{}");
+  if (!origin) return;
+
+  var INITIAL_VIEW = [7.6, 80.6];
+  var INITIAL_ZOOM = 7;
+
+  var map = L.map(mapEl, {
+    minZoom: 7,
+    maxZoom: 11,
+    maxBounds: [
+      [5.4, 79.2],
+      [10.2, 82.3],
+    ],
+    maxBoundsViscosity: 1.0,
+  }).setView(INITIAL_VIEW, INITIAL_ZOOM);
+
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: "abcd",
+    maxZoom: 19,
+  }).addTo(map);
+
+  var markersBySlug = {};
+  var routeLine = null;
+
+  var originMarker = L.circleMarker([origin.lat, origin.lng], {
+    radius: 8,
+    weight: 2,
+    color: "#ffffff",
+    fillColor: "#ffffff",
+    fillOpacity: 1,
+  }).addTo(map);
+  originMarker.bindTooltip(origin.name + " (NACE HQ)", { direction: "top", offset: [0, -6] });
+
+  towns.forEach(function (town) {
+    var latlng = [town.lat, town.lng];
+
+    // Invisible larger circle purely for hit-testing — the visible dot stays
+    // small/tidy, but taps/clicks register within a much more forgiving radius.
+    var hitArea = L.circleMarker(latlng, {
+      radius: 16,
+      stroke: false,
+      fillOpacity: 0.01,
+      className: "sl-map-hit-area",
+    }).addTo(map);
+
+    var dot = L.circleMarker(latlng, {
+      radius: 5,
+      weight: 1,
+      color: "#c9cacd",
+      fillColor: "#86878b",
+      fillOpacity: 0.9,
+      interactive: false,
+    }).addTo(map);
+
+    hitArea.bindTooltip(town.name, { direction: "top", offset: [0, -4] });
+    hitArea.on("click", function () {
+      document.dispatchEvent(new CustomEvent("sl:marker-click", { detail: { slug: town.slug } }));
+    });
+    markersBySlug[town.slug] = { hitArea: hitArea, dot: dot };
+  });
+
+  function setActiveMarker(slug) {
+    Object.keys(markersBySlug).forEach(function (key) {
+      markersBySlug[key].dot.setStyle({
+        radius: key === slug ? 7 : 5,
+        fillColor: key === slug ? "#ffffff" : "#86878b",
+        color: key === slug ? "#ffffff" : "#c9cacd",
+      });
+    });
+  }
+
+  function clearRoute() {
+    if (routeLine) {
+      map.removeLayer(routeLine);
+      routeLine = null;
+    }
+  }
+
+  document.addEventListener("sl:selection-changed", function (e) {
+    var detail = e.detail || {};
+    clearRoute();
+    if (!detail.slug) {
+      setActiveMarker(null);
+      map.setView(INITIAL_VIEW, INITIAL_ZOOM);
+      return;
+    }
+    setActiveMarker(detail.slug);
+    var marker = markersBySlug[detail.slug];
+    if (marker && detail.trip) {
+      var roadPoints = routes[detail.slug];
+      var latlng = marker.dot.getLatLng();
+      var path = roadPoints && roadPoints.length
+        ? roadPoints
+        : [[origin.lat, origin.lng], [latlng.lat, latlng.lng]];
+      routeLine = L.polyline(path, { color: "#ffffff", weight: 2, opacity: 0.85 }).addTo(map);
+      map.fitBounds(routeLine.getBounds(), { padding: [24, 24] });
+    }
+  });
+});
+</script>
