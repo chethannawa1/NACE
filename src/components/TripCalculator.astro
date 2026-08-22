@@ -26,27 +26,29 @@ const sortedTrips = [...trips].sort((a, b) => a.destination.localeCompare(b.dest
   </noscript>
 </div>
 
-<table class="trip-table">
-  <caption>All Predefined Coach Tour Packages (from Colombo)</caption>
-  <thead>
-    <tr>
-      <th>Destination</th>
-      <th>Days</th>
-      <th>Distance</th>
-      <th>Total Price</th>
-    </tr>
-  </thead>
-  <tbody>
-    {sortedTrips.map((t) => (
+<div class="trip-table-wrap">
+  <table class="trip-table">
+    <caption>All Predefined Coach Tour Packages (from Colombo)</caption>
+    <thead>
       <tr>
-        <td>{t.destination}</td>
-        <td>{t.days}</td>
-        <td>{t.distance_km} km</td>
-        <td>LKR {t.total_lkr.toLocaleString()}</td>
+        <th>Destination</th>
+        <th>Days</th>
+        <th>Distance</th>
+        <th>Total Price</th>
       </tr>
-    ))}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {sortedTrips.map((t) => (
+        <tr>
+          <td>{t.destination}</td>
+          <td>{t.days}</td>
+          <td>{t.distance_km} km</td>
+          <td>LKR {t.total_lkr.toLocaleString()}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
 
 <script type="application/json" id="trip-data" set:html={JSON.stringify(trips)}></script>
 

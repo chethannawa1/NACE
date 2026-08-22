@@ -925,7 +925,7 @@ button {
   grid-area: map;
 }
 
-.trip-calculator-layout .trip-table {
+.trip-calculator-layout .trip-table-wrap {
   grid-area: table;
   margin-top: 0;
 }
@@ -1013,9 +1013,15 @@ button {
   pointer-events: all;
 }
 
+.trip-table-wrap {
+  margin-top: clamp(3rem, 5vw, 4rem);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .trip-table {
   width: 100%;
-  margin-top: clamp(3rem, 5vw, 4rem);
+  min-width: 480px;
   border-collapse: collapse;
 }
 
@@ -1053,6 +1059,21 @@ button {
 
   .sl-map #slMapEl {
     height: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .trip-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .trip-form label {
+    flex: 1 1 auto;
+  }
+
+  .trip-form button {
+    width: 100%;
   }
 }
 
