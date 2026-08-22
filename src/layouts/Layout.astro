@@ -72,7 +72,7 @@ const ogImage = new URL("/images/hero.webp", Astro.site);
       <a href="/" aria-current={path === "/" ? "page" : undefined}>Home</a>
       <a href="/about" aria-current={path === "/about" ? "page" : undefined}>About</a>
       <a href="/fleet" aria-current={path === "/fleet" ? "page" : undefined}>Fleet</a>
-      <a href="/trip-calculator" aria-current={path === "/trip-calculator" ? "page" : undefined}>Trip Calculator</a>
+      <a href="/trip-calculator" aria-current={path === "/trip-calculator" ? "page" : undefined} data-astro-prefetch="load">Trip Calculator</a>
       <a href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</a>
     </nav>
 
@@ -106,7 +106,7 @@ const ogImage = new URL("/images/hero.webp", Astro.site);
           <li><a href="/">Home</a></li>
           <li><a href="/about">About</a></li>
           <li><a href="/fleet">Fleet</a></li>
-          <li><a href="/trip-calculator">Trip Calculator</a></li>
+          <li><a href="/trip-calculator" data-astro-prefetch="load">Trip Calculator</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
       </div>
