@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# raw/unoptimized source photos (not used by the built site)
+ASSETS /
